@@ -1,16 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
-
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.example.stochasticagent.HelloController">
-  <padding>
-    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-  </padding>
-
-  <Label fx:id="welcomeText"/>
-  <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+<?import javafx.geometry.*?>
+<?import javafx.scene.canvas.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane style="-fx-background-color: #f1f2f3;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.stochasticagent.HelloController">
+    <left>
+        <VBox maxWidth="205" minWidth="205" prefWidth="205" spacing="11" style="-fx-background-color: #e5e7e9;">
+            <padding><Insets bottom="16" left="14" right="14" top="20" /></padding>
+            <VBox spacing="5"><Label style="-fx-text-fill: #4b5055;" text="Высота поля"/><Spinner fx:id="rowsSpinner" editable="true" prefWidth="175"/></VBox>
+            <VBox spacing="5"><Label style="-fx-text-fill: #4b5055;" text="Ширина поля"/><Spinner fx:id="columnsSpinner" editable="true" prefWidth="175"/></VBox>
+            <VBox spacing="5"><Label style="-fx-text-fill: #4b5055;" text="Количество стен"/><Spinner fx:id="wallsSpinner" editable="true" prefWidth="175"/></VBox>
+            <Separator/>
+            <VBox spacing="5"><Label style="-fx-text-fill: #4b5055;" text="γ"/><Spinner fx:id="gammaSpinner" editable="true" prefWidth="175"/></VBox>
+            <VBox spacing="5">
+                <Label style="-fx-text-fill: #4b5055;" text="Скорость"/>
+                <Slider fx:id="speedSlider" blockIncrement="0.1" max="10" min="0.1" value="1"/>
+                <Label fx:id="speedLabel" style="-fx-text-fill: #666b70; -fx-font-size: 11px;" text="1.0x"/>
+            </VBox>
+            <Separator/>
+            <Button maxWidth="Infinity" onAction="#onGenerateClicked" text="Создать"/>
+            <Button fx:id="playButton" maxWidth="Infinity" onAction="#onPlayClicked" text="▶"/>
+            <Button maxWidth="Infinity" onAction="#onStepClicked" text="Шаг"/>
+            <Button maxWidth="Infinity" onAction="#onResetClicked" text="Сброс"/>
+            <Region VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </left>
+    <center>
+        <ScrollPane fitToHeight="true" fitToWidth="false" pannable="true" style="-fx-background: #f1f2f3; -fx-background-color: #f1f2f3;">
+            <content>
+                <HBox alignment="TOP_LEFT" spacing="18" style="-fx-background-color: #f1f2f3;">
+                    <padding><Insets bottom="18" left="18" right="18" top="18"/></padding>
+                    <Canvas fx:id="worldCanvas" height="240" width="320"/>
+                    <Canvas fx:id="utilityCanvas" height="240" width="320"/>
+                </HBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>
